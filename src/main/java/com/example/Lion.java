@@ -2,12 +2,12 @@ package com.example;
 
 import java.util.List;
 
-public class Lion implements Predator{
+public class Lion implements Predator {
 
     boolean hasMane;
-private Predator predator;
+    private Predator predator;
 
-    public Lion(String sex,Predator predator) throws Exception {
+    public Lion(String sex, Predator predator) throws Exception {
         if ("Самец".equals(sex)) {
             hasMane = true;
         } else if ("Самка".equals(sex)) {
@@ -15,7 +15,7 @@ private Predator predator;
         } else {
             throw new Exception("Используйте допустимые значения пола животного - самец или самка");
         }
-        this.predator=predator;
+        this.predator = predator;
     }
 
     public boolean doesHaveMane() {
@@ -25,6 +25,7 @@ private Predator predator;
     public List<String> getFood() throws Exception {
         return predator.getFood();
     }
+
     @Override
     public List<String> eatMeat() throws Exception {
         return predator.getFood();

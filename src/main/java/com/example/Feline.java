@@ -13,6 +13,7 @@ public class Feline extends Animal implements Predator {
     public List<String> getFood() throws Exception {
         return getFood("Хищник");
     }
+
     @Override
     public String getFamily() {
         return "Кошачьи";
