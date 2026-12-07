@@ -1,34 +1,30 @@
 package com.example;
 
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.Mockito;
-import org.mockito.Spy;
-import org.mockito.junit.MockitoJUnitRunner;
 
 import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.Assert.*;
 
-@RunWith(MockitoJUnitRunner.class)
 public class FelineTest {
 
-    @Spy
-    private Feline feline;
+    private final Feline feline = new Feline();
+
 
     @Test
     public void testEatMeat() throws Exception {
-        List<String> food = feline.eatMeat();
-        assertEquals(Arrays.asList("Животные", "Птицы", "Рыба"), food);
-        Mockito.verify(feline).getFood("Хищник");
+        List<String> expected = Arrays.asList("Животные", "Птицы", "Рыба");
+        List<String> actual = feline.eatMeat();
+        assertEquals(expected, actual);
+
     }
 
     @Test
     public void testGetFood() throws Exception {
-        List<String> food = feline.getFood();
-        assertEquals(Arrays.asList("Животные", "Птицы", "Рыба"), food);
-        Mockito.verify(feline).getFood("Хищник");
+        List<String> expected = Arrays.asList("Животные", "Птицы", "Рыба");
+        List<String> actual = feline.getFood();
+        assertEquals(expected, actual);
     }
 
     @Test

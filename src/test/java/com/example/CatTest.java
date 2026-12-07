@@ -24,7 +24,7 @@ public class CatTest {
     }
 
     @Test
-    public void testGetFood() throws Exception {
+    public void testGetFoodReturnsCorrectFood() throws Exception {
 
         Mockito.when(feline.eatMeat()).thenReturn(Arrays.asList("Рыба"));
 
@@ -32,6 +32,12 @@ public class CatTest {
         List<String> food = cat.getFood();
 
         assertEquals(Arrays.asList("Рыба"), food);
+    }
+
+    @Test
+    public void testGetFoodCallsEatMeat() throws Exception {
+        Cat cat = new Cat(feline);
+        cat.getFood();
         Mockito.verify(feline).eatMeat();
     }
 }

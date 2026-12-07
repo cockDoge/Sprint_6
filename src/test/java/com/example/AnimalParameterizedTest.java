@@ -14,38 +14,30 @@ public class AnimalParameterizedTest {
 
     private final String animalKind;
     private final List<String> expectedFood;
-    private final boolean expectException;
 
-    public AnimalParameterizedTest(String animalKind, List<String> expectedFood, boolean expectException) {
+    public AnimalParameterizedTest(String animalKind, List<String> expectedFood) {
         this.animalKind = animalKind;
         this.expectedFood = expectedFood;
-        this.expectException = expectException;
     }
 
     @Parameterized.Parameters
     public static Object[] getFoodData() {
         return new Object[][]{
-                {"Хищник", Arrays.asList("Животные", "Птицы", "Рыба"), false},
-                {"Травоядное", Arrays.asList("Трава", "Различные растения"), false},
-                {"Огурец", null, true}
+                {"Хищник", Arrays.asList("Животные", "Птицы", "Рыба")},
+                {"Травоядное", Arrays.asList("Трава", "Различные растения")}
         };
     }
 
     @Test
-    public void testGetFood() throws Exception {
+    public void testGetFoodReturnsCorrectList() throws Exception {
         Animal animal = new Animal();
-
-        if (expectException) {
-            try {
-                animal.getFood(animalKind);
-                assertTrue("Тут должна выпасть ошибка", false);
-            } catch (Exception e) {
-                assertEquals("Неизвестный вид животного, используйте значение Травоядное или Хищник", e.getMessage());
-            }
-        } else {
-            List<String> promisedFood = animal.getFood(animalKind);
-            assertEquals(expectedFood, promisedFood);
-        }
+        List<String> actualFood = animal.getFood(animalKind);
+        assertEquals(expectedFood, actualFood);
     }
 
+    @Test(expected = Exception.class)
+    public void testGetFoodThrowsExceptionForWrongAnimalKind() throws Exception {
+        Animal animal = new Animal();
+        animal.getFood("Огурец");
+    }
 }

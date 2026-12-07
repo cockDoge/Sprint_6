@@ -36,18 +36,24 @@ public class LionTest {
 
 
     @Test
-    public void testGetFood() throws Exception {
+    public void testGetFoodReturnsCorrectFood() throws Exception {
         Mockito.when(predator.getFood()).thenReturn(Arrays.asList("Мясцо"));
 
         Lion lion = new Lion("Самец", predator);
         List<String> food = lion.getFood();
 
         assertEquals(Arrays.asList("Мясцо"), food);
+    }
+
+    @Test
+    public void testGetFoodCallsPredator() throws Exception {
+        Lion lion = new Lion("Самец", predator);
+        lion.getFood();
         Mockito.verify(predator).getFood();
     }
 
     @Test
-    public void testEatMeat() throws Exception {
+    public void testEatMeatReturnsCorrectFood() throws Exception {
         Mockito.when(predator.getFood()).thenReturn(Arrays.asList("Мясной продукт"));
 
         Lion lion = new Lion("Самка", predator);
@@ -55,6 +61,12 @@ public class LionTest {
         List<String> food = lion.eatMeat();
 
         assertEquals(Arrays.asList("Мясной продукт"), food);
+    }
+
+    @Test
+    public void testEatMeatCallsPredator() throws Exception {
+        Lion lion = new Lion("Самка", predator);
+        lion.eatMeat();
         Mockito.verify(predator).getFood();
     }
 }

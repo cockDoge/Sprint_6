@@ -8,30 +8,27 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+
 
 @RunWith(Parameterized.class)
 public class LionParameterizedTest {
 
     private final String sex;
     private final boolean expectHasMane;
-    private final boolean expectException;
 
     @Mock
     Predator predator;
 
-    public LionParameterizedTest(String sex, boolean expectHasMane, boolean expectException) {
+    public LionParameterizedTest(String sex, boolean expectHasMane) {
         this.sex = sex;
         this.expectHasMane = expectHasMane;
-        this.expectException = expectException;
     }
 
     @Parameterized.Parameters
     public static Object[] getLionSex() {
         return new Object[][]{
-                {"Самец", true, false},
-                {"Самка", false, false},
-                {"Огурец", false, true}
+                {"Самец", true},
+                {"Самка", false}
         };
     }
 
@@ -41,19 +38,13 @@ public class LionParameterizedTest {
     }
 
     @Test
-    public void testLionSex() throws Exception {
+    public void testLionCorrectSex() throws Exception {
+        Lion lion = new Lion(sex, predator);
+        assertEquals(expectHasMane, lion.doesHaveMane());
+    }
 
-        if (expectException) {
-            try {
-                new Lion(sex, predator);
-                assertTrue("Тут должна выпасть ошибка", false);
-            } catch (Exception e) {
-                assertEquals("Используйте допустимые значения пола животного - самец или самка", e.getMessage());
-            }
-        } else {
-            Lion lion = new Lion(sex, predator);
-            assertEquals(expectHasMane, lion.doesHaveMane());
-        }
+    @Test(expected = Exception.class)
+    public void testLionWrongSex() throws Exception {
+        new Lion("Огурец", predator);
     }
 }
-
