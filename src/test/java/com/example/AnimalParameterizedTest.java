@@ -34,10 +34,4 @@ public class AnimalParameterizedTest {
         List<String> actualFood = animal.getFood(animalKind);
         assertEquals(expectedFood, actualFood);
     }
-
-    @Test(expected = Exception.class)
-    public void testGetFoodThrowsExceptionForWrongAnimalKind() throws Exception {
-        Animal animal = new Animal();
-        animal.getFood("Огурец");
-    }
 }

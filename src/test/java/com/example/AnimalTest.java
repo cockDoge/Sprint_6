@@ -13,4 +13,9 @@ public class AnimalTest {
         String expected = "Существует несколько семейств: заячьи, беличьи, мышиные, кошачьи, псовые, медвежьи, куньи";
         assertEquals(expected, animal.getFamily());
     }
+
+    @Test(expected = Exception.class)
+    public void testGetFoodThrowsExceptionForWrongAnimalKind() throws Exception {
+        animal.getFood("Огурец");
+    }
 }
